@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYTE RUSH: CS SURVIVAL — Official Website</title>
+  <style>
+    :root {
+      --deep-black: #081224;
+      --midnight: #121a30;
+      --panel: #162340;
+      --grid: #182646;
+      --cyan: #00e5ff;
+      --neon: #39ff14;
+      --lime: #66ff66;
+      --cyber: #1e90ff;
+      --red: #ff5a5a;
+      --orange: #ffb86c;
+      --yellow: #ffe678;
+      --white: #f0f5ff;
+      --muted: #b8d5ff;
+      --line: rgba(0, 229, 255, 0.18);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --maxw: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(0, 229, 255, 0.12), transparent 30%),
+        linear-gradient(180deg, var(--deep-black), #0a1020 60%, #05080f 100%);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(var(--maxw), 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 18, 36, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--cyber), var(--neon));
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.35);
+      flex-shrink: 0;
+      padding: 3px;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 13px;
+      background: #081224;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+    }
+
+    .brand span {
+      color: var(--cyan);
+      font-size: 0.8rem;
+      display: block;
+      letter-spacing: 0.18em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    .hero {
+      padding: 88px 0 56px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--neon);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.3rem, 5vw, 4.6rem);
+      line-height: 1.02;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 .accent {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 14px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--cyber));
+      color: var(--deep-black);
+      box-shadow: 0 10px 24px rgba(0, 229, 255, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(22,35,64,0.92), rgba(12,20,36,0.94));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -80px auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(57,255,20,0.22), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-preview-img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-logo-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--neon), var(--cyan));
+      color: var(--deep-black);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      margin-bottom: 22px;
+    }
+
+    .section-title h3 {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(20,31,58,0.92), rgba(10,17,31,0.96));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .double-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .list {
+      padding-left: 20px;
+    }
+
+    .list li {
+      margin: 10px 0;
+      color: var(--muted);
+    }
+
+    .feature-box h4,
+    .dev-card h4,
+    .phase-box h4,
+    .card h4 {
+      margin-bottom: 12px;
+      color: var(--cyan);
+      font-size: 1.15rem;
+    }
+
+    .feature-box p,
+    .dev-card p,
+    .phase-box p,
+    .card p {
+      color: var(--muted);
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .swatch {
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .color {
+      height: 74px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .font-demo {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .font-sample {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .font-sample .name {
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .about-project-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .logo-showcase {
+      background: linear-gradient(180deg, rgba(20,31,58,0.92), rgba(10,17,31,0.96));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo-showcase img {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 18px;
+      display: block;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      padding: 12px;
+      box-shadow: 0 0 40px rgba(0,229,255,0.25);
+    }
+
+    .developers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .dev-card {
+      background: linear-gradient(180deg, rgba(20,31,58,0.9), rgba(10,17,31,0.95));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .dev-photo {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid rgba(255,255,255,0.12);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    .game-link-box {
+      text-align: center;
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(57,255,20,0.08));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .game-link-box p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 12px auto 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(0,229,255,0.08);
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,0.16);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    footer {
+      padding: 26px 0 44px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-wrap,
+      .grid-2,
+      .split-section,
+      .double-list,
+      .about-project-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .palette {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        justify-content: flex-start;
+      }
+
+      .hero-preview-img {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 56px;
+      }
+
+      .palette {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-preview-img {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="logo">
+          <img src="logo (2).png" alt="BYTE RUSH Logo" class="logo-img">
+        </div>
+        <div>
+          <h1>BYTE RUSH: CS SURVIVAL</h1>
+          <span>OFFICIAL PROJECT WEBSITE</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#about-project">About</a></li>
+          <li><a href="#features-how">Features & How to Play</a></li>
+          <li><a href="#design-coding">Design & Coding</a></li>
+          <li><a href="#developers">Developers</a></li>
+          <li><a href="#play">Play Game</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <section id="about-project">
+      <div class="container">
+        <div class="section-title">
+          <h3>About BYTE RUSH: CS SURVIVAL</h3>
+          <p>
+            A single section for the game overview, project goal, logo, and title explanation.
+          </p>
+        </div>
+
+        <div class="about-project-wrap">
+          <div class="card">
+            <h4>About Our Game</h4>
+            <p>
+              BYTE RUSH: CS SURVIVAL is an educational survival game created for our Software Engineering I project.
+              The player explores the map, answers Computer Science questions, collects 3 keys, avoids the ghost,
+              and escapes through the main door to win the game.
+            </p>
+
+            <h4 style="margin-top: 18px;">Goal of the Game</h4>
+            <p>
+              The main goal of the game is to survive by answering questions correctly, collecting all 3 keys,
+              and escaping before the ghost catches the player.
+            </p>
+
+            <h4 style="margin-top: 18px;">Purpose of the Project</h4>
+            <p>
+              The purpose of BYTE RUSH: CS SURVIVAL is to make Computer Science learning more interactive and enjoyable
+              through a survival-based game while applying software engineering principles in planning, designing,
+              developing, and testing the system.
+            </p>
+          </div>
+
+          <div class="logo-showcase">
+            <img src="logo (2).png" alt="BYTE RUSH Logo">
+            <h4>Why the Name “BYTE RUSH”?</h4>
+            <p style="color: var(--muted);">
+              The word <strong>BYTE</strong> represents Computer Science, coding, and digital technology,
+              while <strong>RUSH</strong> represents speed, pressure, and the challenge of surviving the game.
+            </p>
+            <p style="color: var(--muted); margin-top: 12px;">
+              The title <strong>BYTE RUSH: CS SURVIVAL</strong> reflects a fast-spaced Computer Science survival game
+              where players must think quickly, answer correctly, and escape to survive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features-how">
+      <div class="container">
+        <div class="section-title">
+          <h3>Game Features and Instructions</h3>
+          <p>
+            This section combines the main gameplay features and the instructions on how the game is played.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="double-list">
+            <div>
+              <h4>Features of the Game</h4>
+              <ul class="list">
+                <li>Question-based survival gameplay</li>
+                <li>Key collection system</li>
+                <li>Ghost chase mechanic</li>
+                <li>Lab and hallway exploration</li>
+                <li>Cyber-themed visual design</li>
+                <li>Educational and entertaining gameplay</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>How to Play</h4>
+              <ol class="list">
+                <li>Launch the game from the Play Game section.</li>
+                <li>Move the player around the map using the keyboard.</li>
+                <li>Find and answer Computer Science questions.</li>
+                <li>Answer correctly to earn keys.</li>
+                <li>Collect 3 keys to unlock the exit.</li>
+                <li>Avoid the ghost while exploring.</li>
+                <li>Reach the main door to survive and win.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-coding">
+      <div class="container">
+        <div class="section-title">
+          <h3>Design and Coding Phases</h3>
+          <p>
+            This section shows the transition from our previous game concept, ROUTE 99, to our current game, BYTE RUSH: CS SURVIVAL.
+          </p>
+        </div>
+
+        <div class="split-section">
+          <div class="card phase-box">
+            <h4>Previous Project: ROUTE 99</h4>
+            <p>
+              Before developing BYTE RUSH: CS SURVIVAL, our earlier concept was ROUTE 99. The previous design direction also followed a dark
+              futuristic theme and helped guide our visual planning and website structure.
+            </p>
+
+            <h4 style="margin-top:18px;">Previous Design Color Palette</h4>
+            <div class="palette">
+              <div class="swatch">
+                <div class="color" style="background:#000000;"></div>
+                <strong>Black</strong>
+                <small>#000000</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#0A1A2F;"></div>
+                <strong>Dark Blue</strong>
+                <small>#0A1A2F</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#00E5FF;"></div>
+                <strong>Cyan</strong>
+                <small>#00E5FF</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#39FF14;"></div>
+                <strong>Neon Green</strong>
+                <small>#39FF14</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#66FF66;"></div>
+                <strong>Lime</strong>
+                <small>#66FF66</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#1E90FF;"></div>
+                <strong>Cyber Blue</strong>
+                <small>#1E90FF</small>
+              </div>
+            </div>
+
+            <h4 style="margin-top:18px;">Previous Coding Tools</h4>
+            <ul class="list">
+              <li>HTML for website structure</li>
+              <li>CSS for visual styling and layout</li>
+              <li>Initial planning for game concept and interface design</li>
+            </ul>
+          </div>
+
+          <div class="card phase-box">
+            <h4>Current Project: BYTE RUSH</h4>
+            <p>
+              Our current game is BYTE RUSH: CS SURVIVAL. The design now focuses more on educational survival gameplay,
+              cyber visuals, and a stronger Computer Science identity.
+            </p>
+
+            <h4 style="margin-top:18px;">Current Color Palette</h4>
+            <div class="palette">
+              <div class="swatch">
+                <div class="color" style="background:#081224;"></div>
+                <strong>Deep Black</strong>
+                <small>#081224</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#121A30;"></div>
+                <strong>Midnight</strong>
+                <small>#121A30</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#00E5FF;"></div>
+                <strong>Cyan</strong>
+                <small>#00E5FF</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#39FF14;"></div>
+                <strong>Neon</strong>
+                <small>#39FF14</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#1E90FF;"></div>
+                <strong>Cyber Blue</strong>
+                <small>#1E90FF</small>
+              </div>
+              <div class="swatch">
+                <div class="color" style="background:#FFB86C;"></div>
+                <strong>Orange</strong>
+                <small>#FFB86C</small>
+              </div>
+            </div>
+
+            <h4 style="margin-top:18px;">Current Coding Tools</h4>
+            <ul class="list">
+              <li><strong>HTML</strong> for website content and section structure</li>
+              <li><strong>CSS</strong> for styling, layout, and visual effects</li>
+              <li><strong>Python</strong> as the main programming language for the game</li>
+              <li><strong>Pygame</strong> as the 2D game development library</li>
+            </ul>
+
+            <div class="font-demo">
+              <div class="font-sample">
+                <div class="name">Current Heading Style</div>
+                <div style="font-size:1.45rem; font-weight:800; letter-spacing:0.03em;">BYTE RUSH: CS SURVIVAL</div>
+              </div>
+              <div class="font-sample">
+                <div class="name">Current Body Style</div>
+                <div style="font-size:1rem; color:var(--muted);">
+                  Clean and readable content style for project explanations, gameplay sections, and team presentation.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="developers">
+      <div class="container">
+        <div class="section-title">
+          <h3>The Development Team</h3>
+          <p>
+            Replace the sample names below with your actual team members and roles.
+          </p>
+        </div>
+
+        <div class="developers">
+          <div class="dev-card">
+            <img src="charlene.jpg" alt="Developer 1" class="dev-photo">
+            <h4>CHARLENE FERRER</h4>
+            <p>Project Manager / Back-end</p>
+          </div>
+
+          <div class="dev-card">
+            <img src="ella.jpg" alt="Developer 2" class="dev-photo">
+            <h4>ELLA EUNICE TRIBUTANTE</h4>
+            <p>Back-end</p>
+          </div>
+
+          <div class="dev-card">
+            <img src="amber.jpg" alt="Developer 3" class="dev-photo">
+            <h4>AMBER SEGUISABAL</h4>
+            <p>Front-end</p>
+          </div>
+
+          <div class="dev-card">
+            <img src="fea.jpg" alt="Developer 4" class="dev-photo">
+            <h4>FEA MIE SABEJON</h4>
+            <p>Front-end</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="play">
+      <div class="container">
+        <div class="section-title">
+          <h3>Play the Game</h3>
+        </div>
+
+        <div class="game-link-box">
+          <h4 style="font-size:1.55rem; color:var(--cyan);">Launch BYTE RUSH: CS SURVIVAL</h4>
+          <p>
+            Click the button below to download and play our game.
+          </p>
+
+          <a class="btn btn-primary" href="main.zip" download>
+            Download Game
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>BYTE RUSH: CS SURVIVAL — Software Engineering I Project Website</p>
+    </div>
+  </footer>
+</body>
+</html>
